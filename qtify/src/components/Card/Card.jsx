@@ -2,8 +2,8 @@ import React from "react";
 import { Chip } from "@mui/material";
 import styles from "./Card.module.css";
 
-function Card({ data }) {
-  const { image, follows, title } = data;
+function Card({ data, type = "album" }) {
+  const { image, follows, likes, title } = data;
 
   return (
     <div className={styles.wrapper}>
@@ -11,7 +11,7 @@ function Card({ data }) {
         <img src={image} alt={title} loading="lazy" />
         <div className={styles.banner}>
           <Chip
-            label={`${follows} Follows`}
+            label={type === "song" ? `${likes} Likes` : `${follows} Follows`}
             size="small"
             className={styles.chip}
           />

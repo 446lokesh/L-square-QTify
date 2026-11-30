@@ -27,3 +27,7 @@
   flex-wrap: wrap;
   gap: 40px;
 }
+
+.filterWrapper {
+  margin-bottom: 18px;
+}
