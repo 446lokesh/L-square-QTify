@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import Card from "../Card/Card";
+import Carousel from "../Carousel/Carousel";
 import styles from "./Section.module.css";
 
 function Section({ title, data }) {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(true);
 
   const handleToggle = () => {
     setIsCollapsed((prev) => !prev);
@@ -19,6 +20,11 @@ function Section({ title, data }) {
       </div>
       {data.length === 0 ? (
         <p>Loading...</p>
+      ) : isCollapsed ? (
+        <Carousel
+          data={data}
+          renderComponent={(album) => <Card data={album} />}
+        />
       ) : (
         <div className={styles.cardsWrapper}>
           {data.map((album) => (
